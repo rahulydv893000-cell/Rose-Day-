@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Rose 🌹</title>
+    <!-- Importing cute fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffecf2;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* No scrolling, acts like an app */
+        }
+
+        /* This container forces the 9:16 mobile look */
+        .mobile-container {
+            width: 100%;
+            max-width: 450px; /* Mobile width cap */
+            height: 100%;
+            background: linear-gradient(180deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            text-align: center;
+            color: #5c2c2c;
+        }
+
+        /* Screen Transitions */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease-in-out;
+            z-index: 2;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d6336c;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.4);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Buttons */
+        .btn {
+            background: #fff;
+            color: #d6336c;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.3);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Floating Animation for Emoji */
+        .big-emoji {
+            font-size: 6rem;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Petal Rain Animation */
+        .petal {
+            position: absolute;
+            top: -10%;
+            font-size: 1.5rem;
+            z-index: 1;
+            animation: fall linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(360deg);
+            }
+        }
+
+        .highlight {
+            color: #ff0055;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <!-- Falling petals container -->
+        <div id="petals-container"></div>
+
+        <!-- PAGE 1: The Intro -->
+        <div class="screen active" id="page1">
+            <div class="big-emoji">🙈</div>
+            <h1>Sunno ji...</h1>
+            <p>
+                Excuse me Madam, aapke liye ek chhota sa surprise hai...<br><br>
+                Check karoge?
+            </p>
+            <button class="btn" onclick="nextPage(1)">Yes, dikhao!</button>
+        </div>
+
+        <!-- PAGE 2: The Message (Hinglish) -->
+        <div class="screen" id="page2">
+            <h1>Bas itna kehna tha...</h1>
+            <p>
+                Life waise toh mast hai, par tumhare bina thodi <span class="highlight">boring</span> lagti hai. 
+                <br><br>
+                Tumhare gusse mein bhi pyar dikhta hai (kabhi kabhi 😜), aur jab tum smile karti ho toh bas... <br>
+                <i>Sab set lagta hai!</i>
+            </p>
+            <div class="big-emoji">🥺</div>
+            <button class="btn" onclick="nextPage(2)">Aage chalo &rarr;</button>
+        </div>
+
+        <!-- PAGE 3: The Reveal (Rose Day) -->
+        <div class="screen" id="page3">
+            <div class="big-emoji">🌹</div>
+            <h1>Happy Rose Day!</h1>
+            <p>
+                Ye Rose sirf ek flower nahi hai, ye promise hai ki I will always try to make you smile.<br><br>
+                Tum meri Rose ho, thodi khatti, thodi meethi, par sabse beautiful! ❤️
+            </p>
+            <button class="btn" onclick="restart()">Love You 💖</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Audio element (Optional: Add your own music link if you want)
+        // var audio = new Audio('music.mp3');
+
+        function nextPage(currentPage) {
+            const current = document.getElementById(`page${currentPage}`);
+            const next = document.getElementById(`page${currentPage + 1}`);
+
+            if(current && next) {
+                current.classList.remove('active');
+                next.classList.add('active');
+            }
+            
+            // Intensify petal rain on last page
+            if (currentPage === 2) {
+                setInterval(createPetal, 300);
+            }
+        }
+
+        function restart() {
+            // Optional: Reload or show a final toast
+            alert("Happy Rose Day My Love! 🌹");
+        }
+
+        // Logic to create falling petals
+        function createPetal() {
+            const container = document.getElementById('petals-container');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = '🌹'; // You can also use '🌸' or '💖'
+            
+            // Random positioning
+            petal.style.left = Math.random() * 100 + '%';
+            
+            // Random animation duration
+            const duration = Math.random() * 3 + 2; // between 2 and 5 seconds
+            petal.style.animationDuration = duration + 's';
+            
+            // Random size
+            const size = Math.random() * 1 + 1;
+            petal.style.fontSize = size + 'rem';
+
+            container.appendChild(petal);
+
+            // Cleanup to keep memory low
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Start light petal rain
+        setInterval(createPetal, 800);
+
+    </script>
+</body>
+</html>
